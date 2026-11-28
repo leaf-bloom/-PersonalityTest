@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5fa">
+  <meta name="description" content="20道生活化互动题，测测你的crush对你有没有特别好感。趣味参考，不是读心术。">
+  <meta property="og:title" content="Crush，TA对我有好感吗？">
+  <meta property="og:description" content="做20道轻松小题，看看你们之间的心动信号指数。">
+  <title>Crush，TA对我有好感吗？｜心动观察室</title>
+  <style>
+    :root { --ink:#49334f; --muted:#88778d; --pink:#f07da8; --rose:#ffd8e6; --lilac:#dcd2ff; --cream:#fffaf0; --line:rgba(126,93,132,.13); --shadow:0 24px 70px rgba(119,70,112,.13); }
+    * { box-sizing:border-box; }
+    html { min-height:100%; background:#fff8fc; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif; background:radial-gradient(ellipse at 6% 15%,rgba(255,206,227,.75),transparent 28rem),radial-gradient(ellipse at 92% 22%,rgba(224,214,255,.75),transparent 30rem),radial-gradient(ellipse at 50% 100%,rgba(255,237,195,.5),transparent 32rem),#fff8fc; overflow-x:hidden; }
+    button { font:inherit; }
+    .page-shell { width:min(100% - 32px,1020px); margin:0 auto; padding:26px 0 42px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:800; letter-spacing:.04em; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:14px; background:linear-gradient(145deg,#ffabc9,#c7b5ff); box-shadow:0 7px 18px #efb8d355; color:#fff; font-size:20px; }
+    .top-pill { border:1px solid rgba(229,154,190,.4); color:#bf648a; border-radius:999px; padding:8px 13px; font-size:11px; font-weight:800; letter-spacing:.12em; background:#fff9; }
+    .panel { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.9); border-radius:32px; background:rgba(255,255,255,.82); box-shadow:var(--shadow); backdrop-filter:blur(14px); }
+    .landing { padding:clamp(26px,6vw,68px); min-height:620px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:24px; }
+    .landing:before,.result-panel:before { content:"✦"; position:absolute; top:24px; right:31%; color:#ffc55e; font-size:27px; transform:rotate(14deg); }
+    .landing-copy { position:relative; z-index:1; }
+    .eyebrow { color:#c66a91; text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:900; }
+    h1 { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; font-size:clamp(38px,6vw,64px); line-height:1.2; letter-spacing:-.045em; margin:18px 0 17px; }
+    h1 .crush-word { display:inline-block; color:#eb6e9b; transform:rotate(-3deg); }
+    .intro { max-width:510px; margin:0; color:var(--muted); font-size:15px; line-height:1.95; }
+    .intro strong { color:#765b7d; }
+    .start-row { display:flex; align-items:center; gap:16px; margin-top:30px; flex-wrap:wrap; }
+    .primary { border:0; cursor:pointer; color:#fff; font-weight:800; padding:15px 24px; border-radius:16px; background:linear-gradient(115deg,#ed78a4,#b592e8); box-shadow:0 10px 24px #d989b54f; transition:transform .2s,box-shadow .2s; }
+    .primary:hover { transform:translateY(-2px); box-shadow:0 14px 28px #d989b55c; }
+    .duration { color:#9c8ba1; font-size:12px; }
+    .disclaimer { max-width:500px; margin-top:22px; color:#aa9aaa; font-size:11px; line-height:1.8; }
+    .hero-art { min-height:390px; display:grid; place-items:center; position:relative; }
+    .orbit { width:min(100%,340px); aspect-ratio:1; border:1px dashed #e9bfd3; border-radius:50%; position:relative; display:grid; place-items:center; animation:drift 8s ease-in-out infinite; }
+    .orbit:before,.orbit:after { content:""; position:absolute; width:72%; height:72%; border:1px solid #e9dffc; border-radius:50%; }
+    .orbit:after { width:48%; height:48%; border-color:#f5d5df; }
+    .heart { width:146px; height:146px; border-radius:44% 56% 53% 47%; display:grid; place-items:center; background:linear-gradient(145deg,#ffbad3 0%,#f387ad 54%,#c2adff 100%); box-shadow:0 24px 46px #d77da84d,inset 0 3px 14px #fff8; font-size:64px; color:white; transform:rotate(-8deg); }
+    .orbit-label { position:absolute; padding:10px 13px; border-radius:14px; background:#fff; box-shadow:0 8px 24px #8d63891a; font-size:12px; font-weight:700; color:#755e7e; }
+    .orbit-label.one { top:14%; left:-2%; transform:rotate(-7deg); }
+    .orbit-label.two { right:-7%; top:43%; transform:rotate(6deg); }
+    .orbit-label.three { bottom:9%; left:8%; transform:rotate(4deg); }
+    .floating { position:absolute; color:#ee8fb0; font-size:20px; animation:twinkle 2.4s ease-in-out infinite; }
+    .floating.f1 { top:6%; right:24%; }
+    .floating.f2 { bottom:13%; right:13%; color:#a995e5; animation-delay:.7s; }
+    .floating.f3 { top:31%; left:1%; color:#ffc45e; animation-delay:1.2s; }
+    .steps-hint { display:flex; gap:12px; margin-top:33px; }
+    .hint-card { flex:1; border:1px solid var(--line); background:#fff9; border-radius:16px; padding:13px 14px; }
+    .hint-card b { display:block; font-size:12px; margin-bottom:5px; }
+    .hint-card span { font-size:10px; color:#9c8ba1; line-height:1.5; }
+    .quiz { max-width:760px; margin:34px auto 0; padding:clamp(22px,5vw,44px); }
+    .quiz-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+    .quiz-kicker { color:#c36a91; font-size:11px; font-weight:900; letter-spacing:.13em; }
+    .count { color:#9a889e; font-size:12px; font-weight:700; }
+    .progress-track { height:8px; border-radius:99px; background:#f7edf5; overflow:hidden; }
+    .progress-fill { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,#ff9cbf,#bda7ff); transition:width .35s ease; }
+    .stage-line { display:flex; justify-content:space-between; align-items:center; margin:22px 0 8px; color:#a292a6; font-size:11px; }
+    .stage-pill { border-radius:999px; background:#fff1f6; color:#c16d91; padding:6px 10px; font-weight:800; }
+    .question-title { font-size:clamp(22px,4vw,30px); line-height:1.5; letter-spacing:-.02em; margin:12px 0 6px; }
+    .question-note { margin:0 0 20px; color:#a493a8; font-size:12px; line-height:1.6; }
+    .options { display:grid; gap:11px; }
+    .option { display:grid; grid-template-columns:38px 1fr 20px; align-items:center; gap:13px; width:100%; border-radius:17px; border:1px solid #f0e5ef; background:#fff; color:var(--ink); padding:13px 16px; text-align:left; cursor:pointer; transition:border .18s,background .18s,transform .18s,box-shadow .18s; }
+    .option:hover { border-color:#eda7c4; background:#fff9fc; transform:translateY(-1px); box-shadow:0 7px 18px #d899b61a; }
+    .option.selected { border-color:#e984ac; background:linear-gradient(100deg,#fff4f8,#faf7ff); box-shadow:0 0 0 3px #fbe3ed; }
+    .option-letter { display:grid; place-items:center; width:34px; height:34px; border-radius:12px; background:#fff0f5; color:#d6769b; font-size:12px; font-weight:900; }
+    .option:nth-child(2) .option-letter { background:#f6f0ff; color:#9178c3; }
+    .option:nth-child(3) .option-letter { background:#fff7df; color:#c29745; }
+    .option:nth-child(4) .option-letter { background:#edf8f4; color:#6caa98; }
+    .option-text { font-size:14px; line-height:1.6; }
+    .option-check { width:18px; height:18px; border:1px solid #eadbe8; border-radius:50%; }
+    .option.selected .option-check { background:#ed81a8; border:5px solid #f8dce8; }
+    .quiz-footer { display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:10px; }
+    .text-button { padding:10px 13px; color:#917d96; border:0; background:transparent; cursor:pointer; border-radius:10px; font-size:12px; font-weight:700; }
+    .text-button:hover:not(:disabled) { background:#fbf2f8; color:#be698e; }
+    .text-button:disabled { opacity:.36; cursor:not-allowed; }
+    .autosave { color:#ad9eaf; font-size:10px; }
+    .result-panel { padding:clamp(22px,5vw,48px); max-width:850px; margin:34px auto 0; }
+    .result-panel:before { right:11%; top:28px; font-size:35px; }
+    .result-card { position:relative; overflow:hidden; border-radius:27px; padding:clamp(23px,5vw,42px); background:radial-gradient(circle at 90% 4%,rgba(255,255,255,.7),transparent 24%),linear-gradient(140deg,#fff1f6 0%,#f6efff 55%,#fff8e9 100%); border:1px solid #fff; text-align:center; }
+    .result-card:after { content:"♡"; position:absolute; font-size:180px; line-height:1; right:-13px; bottom:-60px; color:#edbdd04a; transform:rotate(13deg); pointer-events:none; }
+    .result-overline { color:#b26e94; font-size:10px; font-weight:900; letter-spacing:.16em; }
+    .result-emoji { font-size:42px; margin:14px 0 6px; }
+    .result-title { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif; font-size:clamp(29px,5vw,43px); line-height:1.3; margin:0; }
+    .result-tag { display:inline-block; margin-top:12px; border-radius:99px; padding:7px 13px; color:#9b6382; background:#fff9; font-size:11px; font-weight:800; }
+    .score-row { display:flex; align-items:center; justify-content:center; gap:20px; margin:23px auto 6px; }
+    .score-ring { width:95px; height:95px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(#ed80a9 calc(var(--score) * 1%),#fff9 0); position:relative; flex:none; }
+    .score-ring:before { content:""; position:absolute; inset:7px; background:#fffafc; border-radius:50%; }
+    .score-number { z-index:1; font-size:23px; font-weight:900; color:#c6608d; }
+    .score-label { text-align:left; font-size:12px; line-height:1.7; color:#856f8b; max-width:230px; }
+    .score-label b { display:block; color:#614b69; font-size:14px; }
+    .quote { position:relative; z-index:1; max-width:570px; margin:24px auto 0; font-size:16px; line-height:1.8; font-weight:800; color:#6c4c70; }
+    .result-caption { position:relative; z-index:1; max-width:570px; margin:11px auto 0; font-size:11px; color:#a18ca4; line-height:1.7; }
+    .result-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:17px; }
+    .result-info { border-radius:18px; background:#fff; border:1px solid var(--line); padding:17px; }
+    .result-info h3 { display:flex; align-items:center; gap:8px; font-size:13px; margin:0 0 9px; }
+    .result-info p { color:#8e7d93; font-size:12px; line-height:1.8; margin:0; }
+    .info-icon { width:26px; height:26px; border-radius:9px; background:#fff0f5; display:grid; place-items:center; font-size:13px; }
+    .result-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    .secondary { border:1px solid #eadde9; background:#fff; color:#7a657f; padding:12px 17px; border-radius:13px; cursor:pointer; font-size:12px; font-weight:800; }
+    .secondary:hover { border-color:#e99cba; color:#bd6087; background:#fffafd; }
+    .footer-note { text-align:center; color:#ad9eaf; font-size:10px; line-height:1.8; margin:22px auto 0; max-width:580px; }
+    .hidden { display:none !important; }
+    .fade-in { animation:fadeIn .36s ease both; }
+    .fade-out { animation:fadeOut .18s ease both; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes fadeOut { to { opacity:0; transform:translateY(-7px); } }
+    @keyframes drift { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-8px) rotate(2deg); } }
+    @keyframes twinkle { 0%,100% { opacity:.55; transform:scale(.9) rotate(0); } 50% { opacity:1; transform:scale(1.15) rotate(15deg); } }
+    @media (max-width:720px) {
+      .page-shell { width:min(100% - 22px,620px); padding-top:16px; }
+      .topbar { margin-bottom:13px; }
+      .landing { grid-template-columns:1fr; gap:0; padding:30px 23px 23px; min-height:auto; }
+      .hero-art { min-height:285px; grid-row:1; }
+      .orbit { width:248px; }
+      .heart { width:112px; height:112px; font-size:49px; }
+      .orbit-label { font-size:10px; padding:8px 10px; }
+      .landing-copy { grid-row:2; }
+      .landing:before { right:12%; }
+      .steps-hint { gap:8px; }
+      .hint-card { padding:11px 9px; }
+      .hint-card b { font-size:10px; }
+      .hint-card span { font-size:9px; }
+      .quiz { margin-top:12px; padding:22px 17px; border-radius:25px; }
+      .option { grid-template-columns:34px 1fr 17px; padding:11px; gap:10px; }
+      .option-letter { width:31px; height:31px; }
+      .option-text { font-size:13px; }
+      .result-panel { margin-top:12px; padding:16px; border-radius:25px; }
+      .result-grid { grid-template-columns:1fr; }
+      .score-row { gap:13px; }
+      .score-ring { width:82px; height:82px; }
+      .score-number { font-size:19px; }
+      .score-label { max-width:210px; font-size:11px; }
+      .quote { font-size:14px; }
+    }
+    @media (max-width:390px) {
+      .brand { font-size:12px; }
+      .top-pill { font-size:9px; padding:7px 9px; }
+      h1 { font-size:36px; }
+      .start-row { gap:10px; }
+      .primary { padding:14px 18px; }
+      .quiz { padding:18px 13px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*:before,*:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♡</span><span>心动观察室</span></div>
+      <div class="top-pill">CRUSH CHECK · 趣味测试</div>
+    </header>
+
+    <section class="panel landing fade-in" id="landing">
+      <div class="landing-copy">
+        <div class="eyebrow">A LITTLE CRUSH DETECTOR</div>
+        <h1><span class="crush-word">Crush</span><br>TA对我有好感吗？</h1>
+        <p class="intro">把那些聊天、见面和不经意的小细节放进心动雷达里。用 <strong>20道生活化小题</strong>，看看你们之间更像朋友、试探，还是正在悄悄升温。</p>
+        <div class="start-row"><button class="primary" id="startBtn">开始测一测 <span aria-hidden="true">→</span></button><span class="duration">约 3 分钟 · 20 题 · 单选</span></div>
+        <div class="steps-hint">
+          <div class="hint-card"><b>💌 看互动</b><span>从日常细节找线索</span></div>
+          <div class="hint-card"><b>🌷 不脑补</b><span>只选真实见过的情况</span></div>
+          <div class="hint-card"><b>✨ 轻松玩</b><span>结果可复制分享</span></div>
+        </div>
+        <p class="disclaimer">这是为心情加一点趣味的互动小测试，不会读取对方的真实想法，也不是科学测量。分数是“互动信号指数”，不是喜欢你的概率；真正的答案，还是来自舒服、坦诚的交流。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="floating f1">✦</span><span class="floating f2">♡</span><span class="floating f3">✧</span>
+        <div class="orbit"><span class="orbit-label one">记得你说的话</span><span class="orbit-label two">主动找你聊天</span><span class="orbit-label three">把时间留给你</span><div class="heart">♡</div></div>
+      </div>
+    </section>
+
+    <section class="panel quiz hidden" id="quiz" aria-live="polite">
+      <div class="quiz-head"><span class="quiz-kicker">心动线索收集中</span><span class="count" id="count">第 1 / 20 题</span></div>
+      <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stage-line"><span class="stage-pill" id="stage">联系节奏</span><span>选你实际观察到的情况</span></div>
+      <div id="questionContent" class="fade-in">
+        <h2 class="question-title" id="questionTitle"></h2>
+        <p class="question-note">按第一反应选择就好；如果还没有机会观察，选 D，不会把未知当成负分。</p>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="quiz-footer"><button class="text-button" id="prevBtn">← 上一题</button><span class="autosave">进度仅保存在当前页面</span><button class="text-button" id="exitBtn">退出</button></div>
+    </section>
+
+    <section class="panel result-panel hidden" id="result" aria-live="polite">
+      <div class="eyebrow" style="text-align:center">YOUR CRUSH SIGNAL REPORT</div>
+      <div class="result-card" id="resultCard">
+        <div class="result-overline">心动观察室 · 私人小报告</div><div class="result-emoji" id="resultEmoji"></div>
+        <h2 class="result-title" id="resultTitle"></h2><div class="result-tag" id="resultTag"></div>
+        <div class="score-row"><div class="score-ring" id="scoreRing"><span class="score-number" id="scoreNumber"></span></div><div class="score-label"><b id="scoreHeading"></b><span id="scoreDescription"></span></div></div>
+        <p class="quote" id="resultQuote"></p><p class="result-caption" id="resultCaption"></p>
+      </div>
+      <div class="result-grid">
+        <article class="result-info"><h3><span class="info-icon">🔎</span>为什么是这个结果</h3><p id="resultReason"></p></article>
+        <article class="result-info"><h3><span class="info-icon">🌟</span>你在暗恋里的隐藏优势</h3><p id="resultStrength"></p></article>
+        <article class="result-info"><h3><span class="info-icon">🫧</span>给你的轻松建议</h3><p id="resultAdvice"></p></article>
+        <article class="result-info"><h3><span class="info-icon">🥚</span>趣味彩蛋</h3><p id="resultEaster"></p></article>
+      </div>
+      <div class="result-actions"><button class="primary" id="shareBtn">分享我的结果</button><button class="secondary" id="restartBtn">重新测一次</button></div>
+      <p class="footer-note">小提醒：指数只反映你观察到的互动，不等于对方的真实心意。比起反复猜测，轻松真诚地开启一次对话，常常更能让关系向前一步。</p>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      { stage:"联系节奏", text:"你们平时的聊天，通常是谁先开启话题？", options:["大多是我主动，TA回复后就结束","偶尔TA会主动来找我","TA常会主动分享或开启新话题","最近几乎没聊天，没法判断"] },
+      { stage:"联系节奏", text:"当一个话题快聊完时，TA一般会怎么做？", options:["自然结束，很少再延伸","有时会接着问一两句","常会找新话题，让聊天继续","还没有足够聊天经历"] },
+      { stage:"联系节奏", text:"TA回复你的消息时，通常是什么感觉？", options:["只回答必要内容，比较简短","看心情，有时聊得挺多","会认真回应，也会反问或接话","不确定，最近没怎么联系"] },
+      { stage:"情绪关注", text:"你遇到具体小麻烦时，TA通常会怎么做？", options:["很少察觉，或知道后也没什么回应","会问问情况，给个建议","会主动提供具体帮助，或陪我一起想办法","还没有遇到过这样的情况"] },
+      { stage:"时间偏爱", text:"在一群人一起聊天时，TA会不会特别留意你的反应？", options:["跟大家差不多，没有特别注意","偶尔会看我或接我的话","常会回应我，也会把话题抛给我","我们很少在多人场合相处"] },
+      { stage:"时间偏爱", text:"你们有机会单独相处时，TA通常的状态是？", options:["比较客气，似乎想尽快结束","自在相处，但不太主动延长时间","会找话题或理由多待一会儿","还没有单独相处过"] },
+      { stage:"时间偏爱", text:"你提出一起喝东西、散步或做件小事，TA会怎样？", options:["常推迟或婉拒，也很少另约时间","有时答应，有时看安排","大多愿意，也会主动提具体时间","我还没有约过TA"] },
+      { stage:"时间偏爱", text:"如果TA临时忙起来，你们原本的安排会怎样？", options:["取消后就没有下文了","会解释一下，但不一定再约","会主动补约时间，想把见面安排上","还没有共同安排过"] },
+      { stage:"情绪关注", text:"你心情不太好时，TA会有什么反应？", options:["通常没发现，或简单带过","发现后会问一句怎么了","会认真听，也会过后再关心我","还没有在TA面前表现过低落"] },
+      { stage:"情绪关注", text:"TA会记得你随口说过的小事吗？", options:["经常忘记，也很少提起","偶尔能记住一两件","会记得偏好、计划等细节，之后还会问","认识时间还短，不好判断"] },
+      { stage:"情绪关注", text:"TA夸奖你时，更像哪一种？", options:["很少夸，或只是客套一句","偶尔夸外表或某件事做得不错","会注意到具体的小优点，并说得很真诚","还没有被TA夸过"] },
+      { stage:"情绪关注", text:"你分享开心的消息时，TA一般会？", options:["简单回个表情或恭喜","会回应几句，但话题很快过去","会跟着开心，还会继续问细节","我还没和TA分享过这类消息"] },
+      { stage:"相处默契", text:"TA会主动了解你的兴趣、想法或喜欢的东西吗？", options:["很少问起我的个人喜好","偶尔会问，但不会继续聊","会好奇地追问，也记住我喜欢什么","还没有机会聊到这些"] },
+      { stage:"相处默契", text:"你们有没有一些只有彼此懂的小玩笑或默契？", options:["几乎没有，互动比较正式","偶尔有过一两次","有一些小梗，TA也会主动提起","相处次数还不够"] },
+      { stage:"相处默契", text:"TA会不会自然把你介绍给TA的朋友？", options:["很少提起我，也不太会介绍","偶尔会简单介绍一下","会自然介绍，也愿意让我加入聊天","还没遇到认识TA朋友的机会"] },
+      { stage:"主动未来", text:"TA会不会主动和你分享自己的日常？", options:["很少说自己的事","偶尔分享一件近况","会主动讲生活小事，也愿意让我了解TA","还没有深入聊过"] },
+      { stage:"情绪关注", text:"你提到一件重要安排后，TA会不会主动关心结果？", options:["通常不会再提起，也很少问进展","偶尔会顺口问一句","会记得这件事，主动来问结果","还没和TA聊过重要安排"] },
+      { stage:"主动未来", text:"你忙或暂时没及时回复时，TA通常会？", options:["很少关心，也不会再来联系","过一阵会接着聊自己的事","会体谅我的节奏，也会自然地再次联系","还没有经历过这种情况"] },
+      { stage:"主动未来", text:"TA对你的态度，在不同场合和时间里稳定吗？", options:["忽冷忽热，差别比较大","多数时候友好，偶尔有点疏远","一直比较真诚稳定，忙时也会说明","相处时间还短，暂时看不出来"] },
+      { stage:"主动未来", text:"总体来说，TA有没有让你感到被尊重、相处舒服？", options:["常让我猜测或感到不自在","大部分时候还不错，偶尔会困惑","会尊重我的边界，互动轻松自然","还没足够了解彼此"] }
+    ];
+
+    const profiles = {
+      sample:{ emoji:"🫧", title:"线索还不够多", tag:"心动侦探：继续收集样本", heading:"先别急着定结论", description:"你们之间可判断的互动还不多。", quote:"“故事还在加载中，别让脑补替它写结局。”", reason:"不少题目选择了暂时没机会观察，现阶段更适合保持开放，而不是把未知解读成喜欢或不喜欢。", strength:"你愿意认真对待自己的感受，也知道证据不够时先不下判断。这份清醒很珍贵。", advice:"找一个自然的小话题开启聊天，或邀请TA参加轻松的活动。看看对方是否也愿意把互动延续下去。", easter:"你的心动雷达刚开机，正在搜索附近的温柔信号……" },
+      friendly:{ emoji:"🌷", title:"相处友好，心意未明", tag:"目前：特别偏爱线索较少", heading:"互动信号指数", description:"就目前观察到的互动，明显主动的线索偏少。", quote:"“没有清晰信号，不等于你不值得被喜欢。”", reason:"在能够观察的互动里，持续主动或特别关注的线索还不多；这只说明目前信息有限，不能据此断定TA的真实心意。", strength:"你能感受到相处里的细微差别，也懂得保持自己的节奏，不会因为一点点回应就失去重心。", advice:"可以试着创造一次自然的单独聊天，观察TA会不会主动接住话题、继续了解你。", easter:"当前关系像一杯刚泡好的花茶：香气有了，先尝尝，不急着加糖。" },
+      slow:{ emoji:"🌙", title:"慢热试探进行中", tag:"目前：有一些值得留意的信号", heading:"互动信号指数", description:"好感可能在发芽，也需要更多稳定互动。", quote:"“不必追着答案跑，让真诚的来回慢慢发光。”", reason:"你捕捉到了一些主动、关心或记住细节的表现，但还没有形成持续而明确的靠近模式。", strength:"你温柔又有耐心，既会留意对方，也有机会把关系带到更真实的交流里。", advice:"对TA的积极回应给一点轻松反馈，再观察TA是否也继续主动。让互动保持双向，不用一个人承担全部进度。", easter:"暧昧进度条已加载到中段，建议点开下一集，而不是循环播放同一条消息。" },
+      warm:{ emoji:"💗", title:"好感正在悄悄升温", tag:"目前：双向靠近感明显", heading:"互动信号指数", description:"主动、关注和相处意愿都有出现。", quote:"“如果心意有回声，你们已经听见了第一声。”", reason:"不少互动呈现出持续的主动和关注：TA愿意花时间，也会把你说过的小事放在心上。", strength:"你善于营造轻松的相处氛围，也能给对方安全感，让好感有机会从细节走向表达。", advice:"下次可以给出清晰但轻松的邀请，例如一起去某家店。看TA是否愿意接下具体安排，也留意你自己的舒服程度。", easter:"你的心动雷达捕捉到多枚粉色信号点，系统已经偷偷播放片尾曲。" },
+      mutual:{ emoji:"💞", title:"偏爱信号很明显", tag:"目前：互动里有不少心动线索", heading:"互动信号指数", description:"你观察到的主动与在意，出现得比较频繁。", quote:"“也许那句‘刚好想起你’，真的不止刚好。”", reason:"在有观察的题目里，主动联系、认真回应、留出时间或关心近况等积极信号出现得较多。", strength:"你既能看见细节，也愿意回应关系里的温柔。坦然表达一点好感，可能会让相处更自然。", advice:"可以用真诚又不施压的方式表达期待，例如“和你聊天挺开心，下次还想一起去”。给彼此留出回应空间。", easter:"检测到高浓度粉红泡泡！请保持理智饮水，并记得心动也要双向奔赴。" }
+    };
+
+    const answers=Array(questions.length).fill(null);
+    const landing=document.getElementById("landing"), quiz=document.getElementById("quiz"), result=document.getElementById("result");
+    const questionContent=document.getElementById("questionContent"), questionTitle=document.getElementById("questionTitle"), optionsEl=document.getElementById("options");
+    const countEl=document.getElementById("count"), stageEl=document.getElementById("stage"), progressFill=document.getElementById("progressFill");
+    const progressBar=document.querySelector('[role="progressbar"]');
+    let current=0, changing=false;
+
+    function show(view) {
+      landing.classList.toggle("hidden",view!=="landing");
+      quiz.classList.toggle("hidden",view!=="quiz");
+      result.classList.toggle("hidden",view!=="result");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function renderQuestion() {
+      const q=questions[current];
+      countEl.textContent="第 "+(current+1)+" / "+questions.length+" 题";
+      stageEl.textContent=q.stage;
+      progressFill.style.width=((current+1)/questions.length*100)+"%";
+      progressBar.setAttribute("aria-valuenow",String(current+1));
+      questionTitle.textContent=q.text;
+      optionsEl.innerHTML="";
+      q.options.forEach(function(label,index) {
+        const button=document.createElement("button");
+        button.type="button"; button.className="option"+(answers[current]===index?" selected":"");
+        button.setAttribute("aria-pressed",answers[current]===index?"true":"false");
+        const letter=document.createElement("span"); letter.className="option-letter"; letter.textContent=String.fromCharCode(65+index);
+        const text=document.createElement("span"); text.className="option-text"; text.textContent=label;
+        const check=document.createElement("span"); check.className="option-check"; check.setAttribute("aria-hidden","true");
+        button.append(letter,text,check); button.addEventListener("click",function(){choose(index);}); optionsEl.appendChild(button);
+      });
+      document.getElementById("prevBtn").disabled=current===0||changing;
+      questionContent.classList.remove("fade-out","fade-in"); void questionContent.offsetWidth; questionContent.classList.add("fade-in");
+    }
+    function choose(index) {
+      if(changing) return;
+      answers[current]=index; changing=true;
+      optionsEl.querySelectorAll(".option").forEach(function(button,i) {
+        button.classList.toggle("selected",i===index); button.setAttribute("aria-pressed",i===index?"true":"false");
+      });
+      document.getElementById("prevBtn").disabled=true; questionContent.classList.add("fade-out");
+      window.setTimeout(function() {
+        if(current===questions.length-1) { changing=false; renderResult(); return; }
+        current+=1; changing=false; renderQuestion();
+      },190);
+    }
+    function restart() {
+      for(let i=0;i<answers.length;i+=1) answers[i]=null;
+      current=0; changing=false; show("landing");
+    }
+    function renderResult() {
+      const observed=answers.filter(function(answer){return answer!==3&&answer!==null;}).length;
+      const positives=answers.filter(function(answer){return answer===2;}).length;
+      const total=answers.reduce(function(sum,answer){return sum+(answer===null||answer===3?0:answer);},0);
+      const score=observed===0?0:Math.round(total/(observed*2)*100);
+      let profile;
+      if(observed<6) profile=profiles.sample;
+      else if(score<30) profile=profiles.friendly;
+      else if(score<53) profile=profiles.slow;
+      else if(score<77) profile=profiles.warm;
+      else profile=profiles.mutual;
+      document.getElementById("resultEmoji").textContent=profile.emoji;
+      document.getElementById("resultTitle").textContent=profile.title;
+      document.getElementById("resultTag").textContent=profile.tag;
+      document.getElementById("scoreHeading").textContent=profile.heading;
+      document.getElementById("scoreDescription").textContent=profile.description;
+      document.getElementById("scoreRing").style.setProperty("--score",String(observed<6?0:score));
+      document.getElementById("scoreNumber").textContent=observed<6?"—":score+"%";
+      document.getElementById("resultQuote").textContent=profile.quote;
+      document.getElementById("resultCaption").textContent="已根据 "+observed+" 道有实际观察的题目整理；积极信号重复出现 "+positives+" 次。";
+      document.getElementById("resultReason").textContent=profile.reason;
+      document.getElementById("resultStrength").textContent=profile.strength;
+      document.getElementById("resultAdvice").textContent=profile.advice;
+      document.getElementById("resultEaster").textContent=profile.easter;
+      show("result");
+    }
+    document.getElementById("startBtn").addEventListener("click",function(){for(let i=0;i<answers.length;i+=1) answers[i]=null;current=0;changing=false;show("quiz");renderQuestion();});
+    document.getElementById("prevBtn").addEventListener("click",function(){if(current>0&&!changing){current-=1;renderQuestion();}});
+    document.getElementById("exitBtn").addEventListener("click",function(){show("landing");});
+    document.getElementById("restartBtn").addEventListener("click",restart);
+    document.getElementById("shareBtn").addEventListener("click",async function() {
+      const observed=answers.filter(function(answer){return answer!==3&&answer!==null;}).length;
+      const total=answers.reduce(function(sum,answer){return sum+(answer===null||answer===3?0:answer);},0);
+      const score=observed===0?0:Math.round(total/(observed*2)*100);
+      const title=document.getElementById("resultTitle").textContent;
+      const scoreText=observed<6?"有效线索还不够多":"互动信号指数 "+score+"%";
+      const shareText="我测了「Crush，TA对我有好感吗？」结果是："+title+"｜"+scoreText+"。这是趣味互动指数，不代表对方真实想法。你也来测测看～";
+      try {
+        if(navigator.share) await navigator.share({title:"我的暗恋小测试结果",text:shareText});
+        else if(navigator.clipboard&&window.isSecureContext) {
+          await navigator.clipboard.writeText(shareText);
+          document.getElementById("shareBtn").textContent="已复制，去分享吧 ✓";
+        } else window.prompt("复制这段结果分享给朋友：",shareText);
+      } catch(error) {
+        if(error&&error.name!=="AbortError") window.alert("分享暂时不可用，可以截屏保存这张结果卡片。");
+      }
+    });
+  </script>
+</body>
+</html>
