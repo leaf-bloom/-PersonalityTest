@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102532">
+  <meta name="description" content="20道生活化选择，测测你更像《两京十五日》里的朱瞻基、吴定缘、苏荆溪还是于谦。">
+  <title>测测你是《两京十五日》里的谁？</title>
+  <style>
+    :root {
+      --paper:#1c3442; --paper2:#243e4d; --ink:#f5ecd9; --muted:#b3c0c5;
+      --red:#ed9a62; --red2:#e6b766; --blue:#557f93; --teal:#77a38e;
+      --gold:#e3b966; --line:rgba(247,232,200,.17); --white:#f8f0e1;
+      --shadow:0 28px 85px rgba(1,10,17,.46);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+      background:radial-gradient(ellipse at 82% 0%,rgba(213,148,74,.22),transparent 31%),
+      radial-gradient(ellipse at 5% 82%,rgba(65,135,143,.22),transparent 34%),
+      radial-gradient(ellipse at 100% 85%,rgba(163,78,57,.17),transparent 30%),linear-gradient(145deg,#0c1d29,#123442 53%,#182b39);}
+    button{font:inherit}
+    .page{width:min(100% - 28px,900px);margin:0 auto;padding:28px 0 50px}
+    .topline{display:flex;align-items:center;justify-content:space-between;padding:0 4px 17px;color:#b2bdc1;font-size:13px;letter-spacing:.12em}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:#f3e5c9;letter-spacing:.06em}
+    .brand-mark{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e3b966,#d28a50);color:#17303d;font-size:15px;box-shadow:0 4px 16px #d39b4d48}
+    .chapter{font-family:Georgia,serif;color:#d2ad70;font-size:12px}
+    .frame{position:relative;overflow:hidden;min-height:690px;border:1px solid rgba(231,198,137,.28);border-radius:30px;background:linear-gradient(155deg,rgba(25,48,63,.97),rgba(16,37,51,.97));box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+    .frame::before{content:"";pointer-events:none;position:absolute;inset:12px;border:1px solid rgba(227,185,102,.22);border-radius:22px}
+    .screen{display:none;position:relative;z-index:1;padding:58px clamp(24px,7vw,70px) 48px;animation:appear .36s ease both}
+    .screen.active{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:30px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(43px,7vw,68px);line-height:1.17;letter-spacing:.035em;margin:24px 0 18px;font-weight:800}
+    h1 em{font-style:normal;color:#f0bd68;text-shadow:0 5px 25px #e2a64a30}
+    .lead{max-width:650px;color:#c0c9c9;font-size:17px;line-height:1.9;margin:0}
+    .cast-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px;color:#f0dfbd;font-size:14px;font-weight:700}
+    .cast-heading small{font-size:11px;color:#aebcc0;font-weight:400;letter-spacing:.04em}
+    .cast-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .cast-card{position:relative;min-width:0;overflow:hidden;height:188px;border:1px solid rgba(234,203,147,.42);border-radius:16px;background:#263e4b;box-shadow:0 9px 20px #06131b50;transition:transform .2s ease,border-color .2s ease}
+    .cast-card:hover{transform:translateY(-4px) rotate(-.5deg);border-color:#f1c873}
+    .cast-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%;filter:saturate(.92)}
+    .cast-card.zhu img{object-position:center 23%}
+    .cast-card.wu img{object-position:center 25%}
+    .cast-card.su img{object-position:22% center}
+    .cast-card.yu img{object-position:left 28%}
+    .cast-card::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent 3%,rgba(7,19,27,.92) 100%);pointer-events:none}
+    .cast-role{position:absolute;z-index:1;top:9px;left:9px;padding:5px 9px;border-radius:999px;background:rgba(15,31,42,.76);border:1px solid rgba(240,207,145,.35);color:#f3d48f;font-size:10px;letter-spacing:.05em;backdrop-filter:blur(6px)}
+    .cast-caption{position:absolute;z-index:1;left:12px;right:8px;bottom:10px;color:#fff4dc;display:flex;flex-direction:column;gap:3px}
+    .cast-caption strong{font-size:17px;letter-spacing:.04em;text-shadow:0 2px 6px #0008}
+    .cast-caption small{font-size:10px;color:#e1d5bd;white-space:nowrap}
+    .photo-credit{color:#99aaaf;font-size:10px;margin:9px 1px 0;line-height:1.6}
+    .route{height:98px;position:relative;margin:14px auto 12px;max-width:680px;display:flex;align-items:center;justify-content:space-between;padding:0 2%;}
+    .route-line{position:absolute;left:8%;right:8%;top:47px;border-top:2px dashed rgba(223,186,112,.46);transform:rotate(-4deg)}
+    .route-line::after{content:"";position:absolute;right:-1px;top:-6px;border-left:10px solid rgba(223,186,112,.75);border-top:5px solid transparent;border-bottom:5px solid transparent}
+    .stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;color:#b6c2c1;font-size:12px}
+    .stop-dot{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#1b3745;border:1px solid rgba(227,185,102,.7);color:#f1c76f;font-family:Georgia,serif;font-weight:bold;box-shadow:0 5px 13px #05121b70}
+    .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+    .pill{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.055);color:#ced1c8;font-size:13px;border:1px solid rgba(227,185,102,.2)}
+    .button{border:0;border-radius:14px;padding:15px 24px;cursor:pointer;font-weight:700;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+    .button:hover{transform:translateY(-2px);filter:brightness(1.03)}
+    .button:focus-visible,.option:focus-visible{outline:3px solid #f0c66f;outline-offset:3px}
+    .primary{background:linear-gradient(135deg,#f1c66c,#d99750);color:#1b2e38;box-shadow:0 9px 24px #d7a64b35;min-width:215px}
+    .secondary{background:rgba(255,255,255,.04);color:#e1e0d5;border:1px solid var(--line);padding:12px 18px}
+    .note{color:#9caeb2;font-size:12px;line-height:1.8;margin:16px 0 0}
+    .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;color:#bdc7c4;font-size:13px}
+    .progress-track{height:8px;border-radius:99px;background:#314755;overflow:hidden;margin:0 0 29px}
+    .progress-bar{height:100%;width:5%;border-radius:inherit;background:linear-gradient(90deg,#dc8c58,#f0c768);transition:width .3s ease}
+    .q-kicker{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.12em;margin-bottom:12px}
+    .question{font-size:clamp(23px,4vw,31px);line-height:1.55;margin:0 0 23px;letter-spacing:.015em}
+    .options{display:grid;gap:11px}
+    .option{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:1px solid rgba(234,226,202,.13);border-radius:15px;background:rgba(255,255,255,.055);padding:15px 16px;color:#e8e5d9;line-height:1.7;cursor:pointer;transition:.18s ease}
+    .option:hover{border-color:#d5ac68;background:rgba(255,255,255,.095);transform:translateY(-1px)}
+    .option.selected{border-color:#e2ad61;background:rgba(189,116,67,.17);box-shadow:0 0 0 2px rgba(227,185,102,.12)}
+    .option-letter{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#294353;color:#c3c9c4;font-weight:700;font-size:12px;margin-top:1px}
+    .option.selected .option-letter{background:var(--gold);color:#1b2e38}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+    .nav .primary{min-width:145px;padding:13px 20px}
+    .nav-hint{font-size:12px;color:#9fadb0}
+    .result-top{text-align:center;padding:5px 0 17px}
+    .seal{width:94px;height:94px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:linear-gradient(145deg,#f0d8ae,#e7c590);color:#764d37;font-size:37px;border:6px solid #fffaf0;box-shadow:0 0 0 1px #c8a979,0 10px 28px #825d321c}
+    .result-name{font-size:clamp(32px,6vw,48px);margin:13px 0 7px}
+    .result-tag{color:var(--red);font-size:15px;font-weight:700;letter-spacing:.08em}
+    .quote{font-size:19px;line-height:1.8;color:#515d70;margin:19px auto 0;max-width:650px}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0 18px}
+    .result-card{padding:19px 19px 18px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(227,185,102,.16)}
+    .result-card h3{font-size:14px;margin:0 0 9px;color:#efbd70;letter-spacing:.04em}
+    .result-card p{font-size:14px;color:#c3ccca;line-height:1.85;margin:0}
+    .score-wrap{margin:20px 0 0;padding:18px 20px;border-radius:16px;background:rgba(9,23,32,.37);border:1px solid rgba(227,185,102,.2)}
+    .score-title{display:flex;justify-content:space-between;align-items:center;color:#b6c1c0;font-size:12px;margin-bottom:13px}
+    .score-row{display:grid;grid-template-columns:78px 1fr 30px;align-items:center;gap:9px;margin:9px 0;color:#d4d8d0;font-size:12px}
+    .score-track{height:7px;border-radius:99px;background:#314653;overflow:hidden}
+    .score-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#d77d55,#f0c66c);}
+    .result-actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:24px}
+    .result-foot{text-align:center;color:#99a9ad;font-size:12px;line-height:1.8;margin:18px 0 0}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#f0c66c;color:#1b2e38;padding:11px 17px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:600px){
+      .page{width:min(100% - 16px,900px);padding:12px 0 24px}.topline{padding-bottom:12px}.frame{min-height:calc(100vh - 72px);border-radius:22px}.frame::before{inset:8px;border-radius:16px}
+      .screen{padding:36px 23px 32px}.lead{font-size:15px}.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cast-card{height:168px}.cast-caption strong{font-size:16px}.cast-caption small{font-size:10px}.photo-credit{font-size:9px}.route{height:89px;margin:10px auto 9px}.route-line{top:42px}.stop{font-size:10px}.stop-dot{width:34px;height:34px}.hero-meta{margin:13px 0 18px}.pill{font-size:12px;padding:8px 11px}
+      .quiz-head{margin-bottom:20px}.option{padding:13px 12px;font-size:14px}.option-letter{flex-basis:26px;height:26px}.result-grid{grid-template-columns:1fr}.result-card{padding:16px}.quote{font-size:17px}.result-actions .button{flex:1;min-width:145px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark">京</span><span>两京人物志</span></div>
+      <span class="chapter">NANJING → BEIJING · 15 DAYS</span>
+    </div>
+    <section class="frame" aria-live="polite">
+      <section class="screen active" id="home">
+        <div class="eyebrow">A CHARACTER QUIZ · 趣味测试</div>
+        <h1>测测你是<br><em>《两京十五日》</em>里的谁？</h1>
+        <p class="lead">如果把你放进一场限时奔赴的旅程，你会凭什么走到最后？用 20 道生活选择，看看你更像故事里的哪位同行者。</p>
+        <div class="cast-heading"><span>四位同行者，先认认脸</span><small>角色剧照卡 · 点开测测你的队伍席位</small></div>
+        <div class="cast-grid" aria-label="《两京十五日》四位主要人物剧照">
+          <article class="cast-card zhu">
+            <img src="twojing-assets/zhu-zhanji.jpg" alt="电视剧《两京十五日》朱瞻基剧照，成毅饰演" fetchpriority="high">
+            <span class="cast-role">皇太孙 · 破局担当</span>
+            <div class="cast-caption"><strong>朱瞻基</strong><small>成毅 · 开局带队的人</small></div>
+          </article>
+          <article class="cast-card wu">
+            <img src="twojing-assets/wu-dingyuan.jpg" alt="电视剧《两京十五日》吴定缘剧照，林更新饰演" fetchpriority="high">
+            <span class="cast-role">市井捕快 · 机敏搭子</span>
+            <div class="cast-caption"><strong>吴定缘</strong><small>林更新 · 路上有他有办法</small></div>
+          </article>
+          <article class="cast-card su">
+            <img src="twojing-assets/su-jingxi.jpg" alt="电视剧《两京十五日》苏荆溪剧照，姜珮瑶饰演" fetchpriority="high">
+            <span class="cast-role">女医 · 队伍定心丸</span>
+            <div class="cast-caption"><strong>苏荆溪</strong><small>姜珮瑶 · 温柔也有锋芒</small></div>
+          </article>
+          <article class="cast-card yu">
+            <img src="twojing-assets/yu-qian.jpg" alt="电视剧《两京十五日》于谦剧照，吴幸键饰演" fetchpriority="high">
+            <span class="cast-role">年轻官员 · 讲理担当</span>
+            <div class="cast-caption"><strong>于谦</strong><small>吴幸键 · 认真又有热血</small></div>
+          </article>
+        </div>
+        <p class="photo-credit">剧照来自《两京十五日》官方宣传图及演员工作室公开发布；图片版权归原发布方所有。</p>
+        <div class="route" aria-hidden="true">
+          <div class="route-line"></div>
+          <div class="stop"><span class="stop-dot">金</span><span>金陵</span></div>
+          <div class="stop"><span class="stop-dot">运</span><span>沿河而行</span></div>
+          <div class="stop"><span class="stop-dot">济</span><span>途中有变</span></div>
+          <div class="stop"><span class="stop-dot">京</span><span>抵达京城</span></div>
+        </div>
+        <div class="hero-meta"><span class="pill">20 道生活情境题</span><span class="pill">4 位主要人物</span><span class="pill">约 3 分钟</span></div>
+        <button class="button primary" id="startBtn">开始这段旅程 <span aria-hidden="true">→</span></button>
+        <p class="note">趣味角色匹配，不是历史知识考试。基于小说主要人物的性格印象创作，轻松作答即可。</p>
+      </section>
+
+      <section class="screen" id="quiz">
+        <div class="quiz-head"><span id="questionCount">第 1 题 / 共 20 题</span><span id="progressLabel">旅程进度 5%</span></div>
+        <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="q-kicker" id="questionKicker">ON THE ROAD · 01</div>
+        <h2 class="question" id="questionText"></h2>
+        <div class="options" id="options"></div>
+        <div class="nav"><button class="button secondary" id="backBtn">← 上一题</button><span class="nav-hint" id="navHint">选好后继续</span><button class="button primary" id="nextBtn">下一题 →</button></div>
+      </section>
+
+      <section class="screen" id="result">
+        <div class="result-top">
+          <div class="eyebrow" style="justify-content:center">YOUR TWO CAPITALS MATCH</div>
+          <div class="seal" id="resultSeal">瞻</div>
+          <div class="result-tag" id="resultTag"></div>
+          <h2 class="result-name" id="resultName"></h2>
+          <p class="quote" id="resultQuote"></p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card"><h3>为什么匹配</h3><p id="resultReason"></p></article>
+          <article class="result-card"><h3>你的隐藏优势</h3><p id="resultStrength"></p></article>
+          <article class="result-card"><h3>旅途彩蛋</h3><p id="resultEaster"></p></article>
+          <article class="result-card"><h3>同行建议</h3><p id="resultAdvice"></p></article>
+        </div>
+        <div class="score-wrap"><div class="score-title"><span>本次选择倾向</span><span>仅供趣味参考</span></div><div id="scoreBars"></div></div>
+        <div class="result-actions"><button class="button primary" id="shareBtn">分享我的结果</button><button class="button secondary" id="restartBtn">再走一遍</button></div>
+        <p class="result-foot">本测试为娱乐向角色联想，不代表心理评估或对原著人物的唯一解读。<br>愿你一路有同伴，也始终保有自己的判断。</p>
+      </section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const people = {
+      zhanji: {
+        name:"朱瞻基", seal:"瞻", tag:"临局定势 · 越走越有担当",
+        quote:"“先把局面看清，再带着大家往前走。”",
+        reason:"你习惯先抓住目标和关键变量。遇到突发状况时，你愿意站出来做决定，也会在行动中修正最初的判断。",
+        strength:"把资源、时机和人心放在一起考虑的能力。你不只想赢下眼前一局，也会慢慢学会承担选择带来的责任。",
+        easter:"你的行囊里大概有一张路线图、一支备用笔，还有一个“我本来就有计划”的表情。",
+        advice:"试着给伙伴留出表达空间。好的带队不是一个人把所有答案说完，而是让队伍都能抵达。"
+      },
+      dingyuan: {
+        name:"吴定缘", seal:"缘", tag:"见微知著 · 路窄也能走出路",
+        quote:"“先看清脚下，再找一条能走通的路。”",
+        reason:"你擅长观察环境、听出话外音，也很会在规则之外找到务实办法。越是陌生的局面，你越容易调动自己的应变力。",
+        strength:"敏锐、灵活，而且比自己想象中更坚韧。你能理解不同处境的人，也能在压力里一点点摸清自己真正重视什么。",
+        easter:"别人还在找地图，你已经从路边摊老板的闲聊里拼出半张情报网。",
+        advice:"别总把自己放在“临时帮忙”的位置。你积累的判断和经验，值得被看见，也值得被信任。"
+      },
+      jingxi: {
+        name:"苏荆溪", seal:"溪", tag:"清醒仁心 · 温柔里有锋芒",
+        quote:"“可以心软，但不能把方向交出去。”",
+        reason:"你会关心同行者的状态，却不会只顾照料别人。需要做决定时，你能把善意和边界放在一起，先解决眼前真正的问题。",
+        strength:"稳定的行动力与很强的共情力。你能在纷乱中照看细节，也能在关键时刻守住自己的判断。",
+        easter:"队伍里的药箱、干粮和备用计划，可能都被你整理得清清楚楚。",
+        advice:"接受帮助也是一种能力。你不必总做那个撑住所有人的人，可靠的伙伴也能接住你。"
+      },
+      yuqian: {
+        name:"于谦", seal:"谦", tag:"原则在心 · 真诚也能破局",
+        quote:"“把道理讲明白，再把该做的事做到底。”",
+        reason:"你很在意公正与责任，遇到含糊其辞的事会想追问到底。即使不擅长圆滑周旋，你仍愿意为认定的价值站出来。",
+        strength:"让人安心的诚恳和持久的信念。你不一定最会抢先机，却能在大家动摇时提醒团队为什么出发。",
+        easter:"你可能会在赶路途中，认真讨论“这事到底合不合规矩”。而且真的有人因此冷静下来。",
+        advice:"原则之外也给人一点转圜。把话说得更容易被听见，你坚持的事情会走得更远。"
+      }
+    };
+
+    const questions = [
+      {text:"朋友群里在商量周末吃什么，大家一直没定下来，你会……", options:[
+        ["挑一家合适的店，先把时间和位置订好。","zhanji"],["找找附近评价不错又不贵的小店。","dingyuan"],["先问问大家有没有忌口、方不方便过去。","jingxi"],["发起投票，按大家都同意的结果来。","yuqian"]]},
+      {text:"你已经安排好的周末计划，突然被临时改动，你会……", options:[
+        ["马上重新排一下时间，尽量保住最重要的安排。","zhanji"],["看看附近还有什么有意思的去处，顺势换个计划。","dingyuan"],["先确认同行的人会不会因此不方便，再一起调整。","jingxi"],["问清楚为什么要改，再决定自己能不能接受。","yuqian"]]},
+      {text:"朋友发消息说“最近有点烦”，但没有继续说，你会……", options:[
+        ["问问发生了什么，看看有什么实际的事能帮上忙。","zhanji"],["先不追问，发点轻松的话题，等Ta愿意再聊。","dingyuan"],["问Ta想倾诉、想散步，还是想先安静一会儿。","jingxi"],["认真告诉Ta：如果愿意说，我会听。","yuqian"]]},
+      {text:"第一次参加一个大家彼此都认识的聚会，你通常会……", options:[
+        ["主动介绍自己，找个话题把大家聊起来。","zhanji"],["先听大家聊什么，找到感兴趣的话再加入。","dingyuan"],["留意有没有落单的人，主动和Ta聊几句。","jingxi"],["不刻意表现，别人问到什么就坦诚回答。","yuqian"]]},
+      {text:"和朋友一起点单，结账时发现分摊金额好像不太对，你会……", options:[
+        ["把账目重新算一遍，尽快把金额理清。","zhanji"],["看看是哪一步算错了，再私下提醒负责付款的人。","dingyuan"],["先确认有没有人被多收，再一起解决。","jingxi"],["把每项费用列出来，按实际消费公平分摊。","yuqian"]]},
+      {text:"你发现自己忘了一个答应别人的重要小事，你会……", options:[
+        ["赶紧补上，并重新安排好后面的时间。","zhanji"],["想办法找个替代方案，尽量把事情补救好。","dingyuan"],["先跟受影响的人道歉，问问现在最需要什么帮助。","jingxi"],["直接承认是自己忘了，再说明什么时候能完成。","yuqian"]]},
+      {text:"你报名了一个从没接触过的兴趣课，第一节课你会……", options:[
+        ["先定一个小目标，看看自己能不能尽快学会。","zhanji"],["大胆上手试试，边做边摸索诀窍。","dingyuan"],["按自己的节奏来，先把基础动作练舒服。","jingxi"],["先听懂规则和原理，再开始练习。","yuqian"]]},
+      {text:"出门时发现常走的路线临时封了，你会……", options:[
+        ["立刻查最快的替代路线，避免耽误后面的安排。","zhanji"],["问问附近的人，看看有没有更近的小路。","dingyuan"],["如果有人同行，先选安全、好走的路线。","jingxi"],["按清楚的路牌或官方指引走，不冒险抄近道。","yuqian"]]},
+      {text:"你发的一条消息被朋友误会了，你更可能……", options:[
+        ["马上打电话解释，尽快把误会解开。","zhanji"],["想想是哪句话容易让人误解，再换个说法说明。","dingyuan"],["先问问Ta是不是不舒服，再解释自己的意思。","jingxi"],["坦白说明自己原本想表达什么，措辞不妥也会道歉。","yuqian"]]},
+      {text:"突然多出一个完全空闲的下午，你最想……", options:[
+        ["做一件一直想完成的事，结束时很有收获。","zhanji"],["去没逛过的街区随便走走，看看会遇到什么。","dingyuan"],["和亲近的人吃点好吃的，或者在家好好休息。","jingxi"],["去书店、展览或讲座，听听新的想法。","yuqian"]]},
+      {text:"你正忙着，朋友突然请你帮一个不太紧急的忙，你会……", options:[
+        ["问清楚什么时候需要，再把自己的安排重新排一下。","zhanji"],["先看看有没有更快的解决办法，能帮就先搭把手。","dingyuan"],["说明自己现在有点忙，也问问Ta能不能等一等。","jingxi"],["诚实说自己能帮到什么、不能帮到什么，不随口答应。","yuqian"]]},
+      {text:"事情不顺、心情有点糟时，什么最能让你缓过来？", options:[
+        ["出去走一走，想好接下来先做哪一步。","zhanji"],["换个环境，随便逛逛或找人聊点别的。","dingyuan"],["吃点东西、休息一下，和信任的人待一会儿。","jingxi"],["把烦心事写下来，分清哪些能改变、哪些不能。","yuqian"]]},
+      {text:"买一件日常用品时，你通常怎么挑？", options:[
+        ["对比几个关键功能，选最适合自己需求的。","zhanji"],["翻翻评价，看看别人提到的真实优缺点。","dingyuan"],["更在意用起来是否舒服、耐用、方便。","jingxi"],["先看清价格、保修和购买规则。","yuqian"]]},
+      {text:"聚会里有个人一直插不上话，你通常会……", options:[
+        ["把话题转到Ta可能熟悉的事情上。","zhanji"],["找机会问Ta一个容易回答的问题，让Ta自然加入。","dingyuan"],["主动坐到Ta旁边，单独聊几句。","jingxi"],["提醒大家也听听Ta的想法。","yuqian"]]},
+      {text:"走进一家人很多的咖啡店，你通常会选哪里坐？", options:[
+        ["视野开阔、方便照看同行人的位置。","zhanji"],["靠窗的位置，可以看看街上发生什么。","dingyuan"],["安静舒服、适合和朋友好好聊天的位置。","jingxi"],["不挡路、周围清静，能安心看书的位置。","yuqian"]]},
+      {text:"朋友把一件难开口的事告诉你，你最先会……", options:[
+        ["问清楚Ta现在最需要解决的是什么。","zhanji"],["耐心听完整件事，先不急着下结论。","dingyuan"],["问Ta想让我陪着听，还是一起想办法。","jingxi"],["认真替Ta保密，也坦诚说出我的看法。","yuqian"]]},
+      {text:"候车时还要等一个小时，你会怎么打发？", options:[
+        ["看一眼后面的行程，把接下来的安排理顺。","zhanji"],["去附近转转，看看有没有有趣的小店或新发现。","dingyuan"],["找个舒服的位置坐下，喝点东西、歇一会儿。","jingxi"],["看看车站通知，顺便读几页书或整理笔记。","yuqian"]]},
+      {text:"给关系很好的朋友挑生日礼物，你更倾向于……", options:[
+        ["挑一件能帮上Ta最近目标的实用好物。","zhanji"],["找一件少见又有趣、Ta自己未必会发现的东西。","dingyuan"],["选Ta提过需要的东西，或亲手准备一份小心意。","jingxi"],["选一本书或一件有特别寓意、值得留念的礼物。","yuqian"]]},
+      {text:"和朋友玩桌游，大家卡在一个环节时，你会……", options:[
+        ["把已知线索整理出来，提议下一步怎么试。","zhanji"],["重新检查细节，看看是不是漏掉了什么提示。","dingyuan"],["问问每个人怎么看，别让安静的人被落下。","jingxi"],["回头确认规则，确保大家按同一套规则来。","yuqian"]]},
+      {text:"一次短途出行结束后，你最想留下怎样的纪念？", options:[
+        ["一张大家都在、看起来很有精神的合照。","zhanji"],["几张没摆好姿势、但很有故事感的抓拍。","dingyuan"],["和同行朋友一起的照片，还有路上互相照顾的小细节。","jingxi"],["记下去了哪里、遇到了什么，以及这趟出行的感受。","yuqian"]]}
+    ];
+
+    const ids=Object.keys(people); const answers=Array(questions.length).fill(null); let current=0;
+    const screens={home:document.getElementById('home'),quiz:document.getElementById('quiz'),result:document.getElementById('result')};
+    function show(name){Object.values(screens).forEach(s=>s.classList.remove('active'));screens[name].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+    function drawQuestion(){
+      const q=questions[current]; const pct=Math.round((current+1)/questions.length*100);
+      document.getElementById('questionCount').textContent=`第 ${current+1} 题 / 共 ${questions.length} 题`;
+      document.getElementById('progressLabel').textContent=`旅程进度 ${pct}%`;
+      document.getElementById('progressBar').style.width=pct+'%';
+      document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',current+1);
+      document.getElementById('questionKicker').textContent=`ON THE ROAD · ${String(current+1).padStart(2,'0')}`;
+      document.getElementById('questionText').textContent=q.text;
+      const box=document.getElementById('options');box.innerHTML='';
+      q.options.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='option'+(answers[current]===i?' selected':'');b.setAttribute('aria-pressed',answers[current]===i?'true':'false');
+        const letter=document.createElement('span');letter.className='option-letter';letter.textContent=String.fromCharCode(65+i);
+        const label=document.createElement('span');label.textContent=opt[0];b.append(letter,label);b.addEventListener('click',()=>{answers[current]=i;drawQuestion();});box.appendChild(b);});
+      document.getElementById('backBtn').style.visibility=current===0?'hidden':'visible';
+      document.getElementById('nextBtn').textContent=current===questions.length-1?'查看我的角色 →':'下一题 →';
+      document.getElementById('navHint').textContent=answers[current]===null?'选好后继续':'已记录，可以继续';
+    }
+    function getResult(){
+      const scores=Object.fromEntries(ids.map(id=>[id,0]));answers.forEach((idx,qIndex)=>{const who=questions[qIndex].options[idx][1];scores[who]++;});
+      const max=Math.max(...Object.values(scores));let candidates=ids.filter(id=>scores[id]===max);
+      // If tied, the latest answer among the tied characters breaks the tie.
+      let winner=candidates[0];for(let i=answers.length-1;i>=0;i--){const pick=questions[i].options[answers[i]][1];if(candidates.includes(pick)){winner=pick;break;}}
+      const p=people[winner];
+      document.getElementById('resultSeal').textContent=p.seal;document.getElementById('resultTag').textContent=p.tag;
+      document.getElementById('resultName').textContent=p.name;document.getElementById('resultQuote').textContent=p.quote;
+      document.getElementById('resultReason').textContent=p.reason;document.getElementById('resultStrength').textContent=p.strength;
+      document.getElementById('resultEaster').textContent=p.easter;document.getElementById('resultAdvice').textContent=p.advice;
+      const total=answers.length;document.getElementById('scoreBars').innerHTML=ids.map(id=>{const pct=Math.round(scores[id]/total*100);return `<div class="score-row"><span>${people[id].name}</span><div class="score-track"><div class="score-fill" style="width:${pct}%"></div></div><span>${scores[id]}</span></div>`;}).join('');
+      return {winner,scores};
+    }
+    document.getElementById('startBtn').addEventListener('click',()=>{current=0;drawQuestion();show('quiz');});
+    document.getElementById('backBtn').addEventListener('click',()=>{if(current>0){current--;drawQuestion();}});
+    document.getElementById('nextBtn').addEventListener('click',()=>{if(answers[current]===null){document.getElementById('navHint').textContent='先选一个最像你的答案';return;}if(current<questions.length-1){current++;drawQuestion();}else{getResult();show('result');}});
+    document.getElementById('restartBtn').addEventListener('click',()=>{answers.fill(null);current=0;drawQuestion();show('home');});
+    document.getElementById('shareBtn').addEventListener('click',async()=>{const winner=getResult().winner;const p=people[winner];const shareText=`我在《两京十五日》趣味测试里的角色是：${p.name}｜${p.tag}。你会是谁？`;
+      try{if(navigator.share){await navigator.share({title:'两京十五日角色测试',text:shareText,url:location.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(shareText+' '+location.href);toast('结果文案已复制，去分享给朋友吧');}else{window.prompt('复制这段结果分享给朋友：',shareText+' '+location.href);}}catch(e){if(e.name!=='AbortError')toast('分享暂不可用，可以截屏保存结果');}});
+    let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+  </script>
+</body>
+</html>
