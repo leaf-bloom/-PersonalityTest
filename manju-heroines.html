@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151a">
+  <meta name="description" content="20道趣味选择，测测你更像江晚栀、苏沐妍、林知夏、盛洛暖、容寄乔还是周岁岁。">
+  <title>测测你是这几个漫剧女主里的谁？</title>
+  <style>
+    :root{--bg:#fff7fb;--panel:#fff;--ink:#49364a;--muted:#8f7e91;--pink:#ed78a4;--rose:#db5f8d;--lav:#b7a0e5;--line:#f2dfe9;--shadow:0 22px 70px #a9547b1b}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(ellipse at 5% 5%,#ffd4e4a1,transparent 32%),radial-gradient(ellipse at 93% 78%,#ded5ff99,transparent 34%),linear-gradient(145deg,#fff9f6,#fff3f8 48%,#f5f1ff)}
+    button{font:inherit}.shell{width:min(100% - 24px,900px);margin:auto;padding:20px 0 42px}
+    .mast{display:flex;justify-content:space-between;align-items:center;padding:2px 7px 14px;color:#9b8496;font-size:12px;letter-spacing:.08em}.mast strong{color:#c24e7c;font-size:14px;letter-spacing:.1em}.edition{padding:8px 12px;border:1px solid #fff;border-radius:999px;background:#ffffff9e;color:#a894a8;font-size:10px;letter-spacing:.12em}
+    .frame{position:relative;overflow:hidden;min-height:680px;border:1px solid #fff;border-radius:30px;background:rgba(255,255,255,.82);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+    .frame:before,.frame:after{content:"";position:absolute;pointer-events:none;border-radius:50%}.frame:before{width:300px;height:300px;right:-160px;top:-140px;background:#ffd8e766;filter:blur(1px)}.frame:after{width:220px;height:220px;left:-140px;bottom:-120px;background:#e5dcff80;filter:blur(1px)}
+    .screen{display:none;position:relative;z-index:1;padding:clamp(28px,5.5vw,54px);animation:fade .32s ease both}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:#d65f8b;font-size:11px;font-weight:700;letter-spacing:.18em}.eyebrow:before{content:"";width:24px;height:2px;border-radius:5px;background:#f29bb9}h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(36px,6.4vw,60px);line-height:1.22;letter-spacing:.015em;margin:18px 0 12px}h1 em{font-style:normal;color:#d65f8b;background:linear-gradient(90deg,#e86d9a,#a586d9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .intro{max-width:650px;color:#806f82;font-size:15px;line-height:1.9;margin-bottom:22px}.mini-title{display:flex;align-items:center;gap:8px;color:#a17d97;font-size:12px;letter-spacing:.08em;margin:25px 0 12px}.mini-title:before{content:"✦";color:#eda5bd}
+    .cast{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.cast-card{overflow:hidden;border:1px solid #f4e4ec;border-radius:20px;background:#fff;box-shadow:0 7px 20px #aa607914;transition:transform .22s,box-shadow .22s}.cast-card:hover{transform:translateY(-4px);box-shadow:0 14px 27px #aa607926}.cast-photo{position:relative;aspect-ratio:3/4;background-size:300% 300%;background-repeat:no-repeat;overflow:hidden}.p-jiang{background-image:url("manju-heroines-assets/heroines-top1-3-web.jpg");background-position:75% 0%}.p-su{background-image:url("manju-heroines-assets/heroines-top1-3-web.jpg");background-position:75% 50%}.p-lin{background-image:url("manju-heroines-assets/heroines-top1-3-web.jpg");background-position:75% 100%}.p-sheng{background-image:url("manju-heroines-assets/heroines-top4-6-web.jpg");background-position:75% 0%}.p-rong{background-image:url("manju-heroines-assets/heroines-top4-6-web.jpg");background-position:75% 50%}.p-zhou{background-image:url("manju-heroines-assets/heroines-top4-6-web.jpg");background-position:75% 100%}.cast-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent 5%,#20172008 35%,#241625c9 100%)}.rank{position:absolute;z-index:1;top:10px;left:10px;padding:6px 9px;border:1px solid #ffffff9e;border-radius:999px;background:#fffaf0da;color:#a25676;font-family:Georgia,serif;font-size:10px;font-weight:700;letter-spacing:.08em}.photo-name{position:absolute;z-index:1;left:13px;right:10px;bottom:13px;color:#fff;font-size:20px;font-weight:800;text-shadow:0 2px 9px #22151fcc;letter-spacing:.04em}.cast-meta{padding:11px 12px 13px;display:flex;align-items:center;justify-content:space-between;gap:5px}.cast-meta b{font-size:13px;color:#573d55}.cast-meta span{font-size:10px;color:#ae94a8;white-space:nowrap}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0}.chip{padding:8px 12px;border:1px solid #fff;border-radius:999px;color:#967b93;font-size:11px;background:#fff9fbd9;box-shadow:0 3px 10px #a9547b0c}
+    .btn{border:0;border-radius:14px;padding:14px 20px;cursor:pointer;font-weight:700;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn:focus-visible,.option:focus-visible{outline:3px solid #db82a6;outline-offset:3px}.primary{color:white;background:linear-gradient(100deg,#ef7da5,#bb91df);box-shadow:0 10px 23px #c4679b32;min-width:220px}.secondary{color:#956d8b;border:1px solid #ecdbe7;background:#fff9fd}.fine{font-size:11px;color:#a38fa0;line-height:1.8;margin:13px 0 0}
+    .quiz-top{display:flex;justify-content:space-between;align-items:center;color:#9a8799;font-size:12px;margin-bottom:14px}.progress{height:8px;border-radius:99px;background:#f7e8ef;overflow:hidden;margin-bottom:27px}.bar{height:100%;width:5%;border-radius:99px;background:linear-gradient(90deg,#ed7ba4,#b998e8);transition:width .3s ease}.qno{font-size:11px;letter-spacing:.15em;color:#d6618b;font-weight:700;margin-bottom:10px}.question{font-size:clamp(21px,4vw,29px);line-height:1.55;margin-bottom:20px;color:#573f59}.options{display:grid;gap:10px}.option{width:100%;text-align:left;display:flex;align-items:flex-start;gap:12px;padding:14px 15px;color:#66546a;line-height:1.7;border:1px solid #f1e3ed;border-radius:15px;background:#fff;cursor:pointer;transition:.18s;box-shadow:0 4px 12px #9f63850a}.option:hover{border-color:#e9a7c0;background:#fff9fc;transform:translateY(-1px)}.option.selected{border-color:#e879a1;background:linear-gradient(90deg,#fff0f6,#f7f2ff);box-shadow:0 0 0 2px #edb0c31c}.letter{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#fcecf3;color:#ce658d;font-size:12px;font-weight:700}.selected .letter{color:white;background:linear-gradient(135deg,#ed7ba4,#b998e8)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:21px}.nav .btn{padding:12px 16px}.hint{color:#ae9eae;font-size:11px}
+    .result-head{text-align:center;padding:5px 0 17px}.result-portrait{width:188px;aspect-ratio:3/4;border:5px solid #fff;border-radius:25px;margin:18px auto 18px;background-size:300% 300%;box-shadow:0 14px 30px #a9547b29}.result-tag{color:#d45e8a;font-size:13px;letter-spacing:.08em}.result-name{font-size:clamp(31px,6vw,43px);margin:8px 0}.result-work{color:#a187a0;font-size:11px;line-height:1.6}.quote{font-size:17px;line-height:1.8;color:#8c6380;max-width:620px;margin:15px auto 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:17px 0 14px}.card{border:1px solid #f1e2eb;background:linear-gradient(145deg,#fff,#fff9fc);border-radius:16px;padding:16px;box-shadow:0 5px 15px #a9547b09}.card h3{font-size:13px;color:#ce668d;margin-bottom:7px}.card p{font-size:13px;color:#806f82;line-height:1.8;margin:0}.scorebox{border:1px solid #f1e2eb;background:#fffafd;border-radius:16px;padding:16px}.scorehead{display:flex;justify-content:space-between;color:#a08aa0;font-size:11px;margin-bottom:11px}.scorerow{display:grid;grid-template-columns:58px 1fr 22px;align-items:center;gap:8px;font-size:11px;color:#806f82;margin:8px 0}.track{height:7px;border-radius:99px;background:#f6e8ef;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#ed7ba4,#b998e8);border-radius:99px}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.actions .btn{min-width:160px}.foot{text-align:center;color:#aa99a9;font-size:11px;line-height:1.8;margin:15px 0 0}.toast{position:fixed;z-index:4;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:11px 16px;color:white;background:#80556f;border-radius:99px;font-size:12px;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:620px){.shell{width:calc(100% - 14px);padding:10px 0 22px}.mast{padding:1px 4px 11px}.frame{min-height:calc(100vh - 60px);border-radius:22px}.screen{padding:26px 18px}.cast{grid-template-columns:repeat(2,1fr);gap:10px}.cast-card{border-radius:17px}.cast-meta{padding:9px 10px 11px}.cast-meta b{font-size:12px}.cast-meta span{font-size:9px}.intro{font-size:14px}.option{font-size:14px;padding:12px}.grid{grid-template-columns:1fr}.actions .btn{flex:1;min-width:140px}.result-portrait{width:160px;border-radius:20px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="mast"><strong>漫剧女主 · 灵魂图鉴</strong><span class="edition">SIX STORIES · ONE YOU</span></header>
+    <section class="frame" aria-live="polite">
+      <section class="screen active" id="home">
+        <div class="eyebrow">MEET YOUR MAIN CHARACTER</div>
+        <h1>测测你是<br><em>哪位漫剧女主？</em></h1>
+        <p class="intro">心动、成长、重逢、逆风翻盘……20道轻松选择，看看你身上的女主气质，最像哪一位。</p>
+        <div class="mini-title">先来和六位女主打个照面</div>
+        <div class="cast">
+          <div class="cast-card"><div class="cast-photo p-jiang"><span class="rank">TOP 1</span><span class="photo-name">江晚栀</span></div><div class="cast-meta"><b>江晚栀</b><span>破镜重圆</span></div></div>
+          <div class="cast-card"><div class="cast-photo p-su"><span class="rank">TOP 2</span><span class="photo-name">苏沐妍</span></div><div class="cast-meta"><b>苏沐妍</b><span>温柔暗恋</span></div></div>
+          <div class="cast-card"><div class="cast-photo p-lin"><span class="rank">TOP 3</span><span class="photo-name">林知夏</span></div><div class="cast-meta"><b>林知夏</b><span>年上偏爱</span></div></div>
+          <div class="cast-card"><div class="cast-photo p-sheng"><span class="rank">TOP 4</span><span class="photo-name">盛洛暖</span></div><div class="cast-meta"><b>盛洛暖</b><span>三世情深</span></div></div>
+          <div class="cast-card"><div class="cast-photo p-rong"><span class="rank">TOP 5</span><span class="photo-name">容寄乔</span></div><div class="cast-meta"><b>容寄乔</b><span>豪门恩怨</span></div></div>
+          <div class="cast-card"><div class="cast-photo p-zhou"><span class="rank">TOP 6</span><span class="photo-name">周岁岁</span></div><div class="cast-meta"><b>周岁岁</b><span>浴火重生</span></div></div>
+        </div>
+        <div class="meta"><span class="chip">20 道生活选择</span><span class="chip">6 位女主</span><span class="chip">结果可以分享</span></div>
+        <button class="btn primary" id="startBtn">测测我的女主身份　♡</button>
+        <p class="fine">角色照片来自你提供的图片。性格描述是根据图片中的题材标签创作的趣味匹配，不代表官方设定。</p>
+      </section>
+      <section class="screen" id="quiz">
+        <div class="quiz-top"><span id="count">第 1 题 / 共 20 题</span><span id="percent">进度 5%</span></div>
+        <div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1"><div class="bar" id="bar"></div></div>
+        <div class="qno" id="qno">CHAPTER 01</div>
+        <h2 class="question" id="question"></h2>
+        <div class="options" id="options"></div>
+        <div class="nav"><button class="btn secondary" id="backBtn">← 上一题</button><span class="hint" id="hint">选好一个最像你的答案</span><button class="btn primary" id="nextBtn">下一题 →</button></div>
+      </section>
+      <section class="screen" id="result">
+        <div class="result-head">
+          <div class="eyebrow" style="justify-content:center">YOUR MAIN CHARACTER VIBE</div>
+          <div class="result-portrait p-jiang" id="resultPortrait"></div>
+          <div class="result-tag" id="tag"></div>
+          <h2 class="result-name" id="name"></h2>
+          <div class="result-work" id="work"></div>
+          <p class="quote" id="quote"></p>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>为什么像你</h3><p id="reason"></p></article>
+          <article class="card"><h3>你的隐藏魅力</h3><p id="strength"></p></article>
+          <article class="card"><h3>女主彩蛋</h3><p id="easter"></p></article>
+          <article class="card"><h3>下一集建议</h3><p id="advice"></p></article>
+        </div>
+        <div class="scorebox"><div class="scorehead"><span>本次答题气质分布</span><span>纯属趣味参考</span></div><div id="scores"></div></div>
+        <div class="actions"><button class="btn primary" id="shareBtn">分享我的结果</button><button class="btn secondary" id="restartBtn">重新测一次</button></div>
+        <p class="foot">测试结果是轻松的角色联想，不是心理测评，也不代表你只能拥有一种人生剧本。<br>女主气质可以很多面，故事也由你自己续写。</p>
+      </section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const heroines={
+      jiang:{name:"江晚栀",work:"《栀栀复栀栀！太子爷非她不可》 · 都市恋爱 / 破镜重圆",seal:"栀",tag:"清醒坚定派 · 心动也握着人生方向盘",quote:"“可以重新心动，但这一次，我会先站在自己这边。”",reason:"你有柔软的一面，也有清楚的边界。受过委屈不会让你永远停在原地；当你确认值得，会带着新的自己再勇敢一次。",strength:"复原力和自我主张。你能从关系和挫折中找回自己的节奏，不轻易把人生选择权交出去。",easter:"你的恋爱支线可以重开，但事业主线一直在更新。",advice:"勇敢表达喜欢时，也继续为自己的目标留位置。好的重逢，是两个人都更完整地回来。"},
+      su:{name:"苏沐妍",work:"《冰冷重遇》 · 都市重逢 / 温柔暗恋",seal:"妍",tag:"深情自持派 · 外表淡定，内心有回响",quote:"“认真喜欢过，也要认真爱自己。”",reason:"你不轻易袒露全部情绪，但在意的人和事会被你记很久。你愿意给关系机会，同时也希望对方用行动回应，而不是让你独自猜测。",strength:"坚定的忠诚感与守护力。你能温柔，却不代表没有判断；面对重要的人生目标，你也能站稳立场。",easter:"嘴上说“我没事”，备忘录里却把每一步都规划得明明白白。",advice:"别把所有感受都留给自己消化。适时说出需要，让深情有机会被真正接住。"},
+      lin:{name:"林知夏",work:"《等她岁岁年年》 · 都市治愈 / 温柔成长",seal:"夏",tag:"真诚生长派 · 心有所爱，也向外生长",quote:"“喜欢可以很坚定，世界也可以很大。”",reason:"你对感情认真而坦率，也愿意为了成长去看看更广阔的生活。等待不会让你停下脚步，真正的喜欢也不该缩小你的世界。",strength:"长期主义与明亮的生命力。你能珍惜重要的人，同时持续学习、探索和建立自己的未来。",easter:"你的成长番外可能比恋爱主线还精彩，而且还在连载。",advice:"继续把时间花在自己身上。越能独立发光，越能让关系建立在平等而清醒的选择上。"},
+      sheng:{name:"盛洛暖",work:"《许我余生长暖孤夜》 · 都市日常 / 三世情深",seal:"暖",tag:"温柔韧性派 · 长夜里也会给自己点灯",quote:"“温柔不是没有风浪，是风浪里仍留着一盏灯。”",reason:"你相信陪伴，也懂得把心意落在日常里。经历反复时，你不会只盯着轰烈的瞬间，更在意能不能一起走过漫长的生活。",strength:"安定人心的温度和耐心。你擅长在琐碎里经营关系，也有悄悄恢复、重新出发的韧劲。",easter:"朋友的情绪、家里的绿植、冰箱里的食材，你都想照顾到。",advice:"把温暖也分一点给自己。照料别人很动人，但你的需求也值得被放在心上。"},
+      rong:{name:"容寄乔",work:"《予你深情侵入余生》 · 都市重生 / 豪门恩怨",seal:"乔",tag:"谋定后动派 · 逆风时先把牌看清",quote:"“人生给我重来一次，我就亲手改写这一页。”",reason:"你不太会被表面的热闹带走。遇到挫折时，你倾向于先收集信息、看清局势，再制定能落地的计划；心软与果断可以同时存在。",strength:"策略感、洞察力和重新掌舵的能力。你能把不甘化成行动，不把过去的失利当作最终答案。",easter:"你的复仇清单可能分成三栏：证据、计划、先吃点东西。",advice:"保持锋芒，也为信任留一个窗口。不是每段关系都要靠较量证明价值。"},
+      zhou:{name:"周岁岁",work:"《假装在月亮心口撒个娇》 · 都市甜宠 / 浴火重生",seal:"岁",tag:"甜酷反差派 · 可以撒娇，也能自己发光",quote:"“今天可以有点脆弱，明天我还是会继续往前。”",reason:"你有轻松可爱的一面，懂得让生活不那么紧绷；但真正遇到难题，你不会只等别人来拯救，而是能慢慢找回自己的力量。",strength:"情绪复原力和感染力。你会给身边人带来快乐，也有把低谷走成新起点的勇气。",easter:"表情包负责撒娇，本人负责把困难一项项解决。",advice:"允许自己偶尔求助，不必把坚强演成独自扛下所有事。能休息、会求助，也是向前走。"}
+    };
+    const questions=[
+      {t:"今天的事情提前做完，突然多出一小时，你会怎么过？",o:[["看看接下来的安排，把时间留给最值得投入的一件事。","rong"],["趁现在有空，把拖了很久的小目标推进一步。","jiang"],["给自己泡杯喜欢的东西，舒服地放空一会儿。","sheng"],["去没逛过的小店或街区转转，看看能不能遇到惊喜。","zhou"]]},
+      {t:"朋友突然很久没回你消息，你会？",o:[["先不多想，照常过好自己的日子。","lin"],["找个轻松话题再问问，语气别给压力。","zhou"],["记下这件事，等合适时机认真聊清楚。","su"],["判断是不是遇到了麻烦，必要时直接联系。","sheng"]]},
+      {t:"做一件重要的事遇到挫折，你的第一反应是？",o:[["先停一下，看看问题究竟出在哪里。","rong"],["调整计划，先拿下眼前最关键的一步。","jiang"],["找个信得过的人说说，再回来继续。","sheng"],["告诉自己可以难过，但不能就此放弃。","zhou"]]},
+      {t:"看完一部特别喜欢的漫剧，你最想做什么？",o:[["和朋友聊聊角色的选择，想想换成我会怎么做。","jiang"],["把最触动我的细节记下来，过几天还会想起。","su"],["搜搜故事里的新知识或题材，顺便打开一个新兴趣。","lin"],["推荐给重要的人，找个晚上一起看、一起聊。","sheng"]]},
+      {t:"别人不小心踩到你的底线，你会？",o:[["直接说明哪里不舒服，给对方一次回应机会。","jiang"],["先确认是不是误会，再决定要不要继续信任。","rong"],["不会立刻翻脸，但会把边界重新立好。","su"],["缓一缓情绪，用清楚的话讲出来。","zhou"]]},
+      {t:"收到一个新机会，但你还没准备好，你更倾向？",o:[["先接住机会，边做边补齐能力。","lin"],["分析风险和回报，准备好了再出发。","rong"],["列出优先级，确保关键事情有人负责。","jiang"],["找可靠的人商量，听完后自己拍板。","su"]]},
+      {t:"你心情低落时，哪种安慰最有用？",o:[["有人陪着做点普通小事，不急着讲大道理。","sheng"],["被提醒我已经走过很多难关，这次也能行。","zhou"],["有人认真听完，再和我一起理清问题。","su"],["给我一点独处时间，等我想好再谈。","rong"]]},
+      {t:"在一群不太熟的人中，你通常会？",o:[["先观察气氛，找到聊得来的那个人。","rong"],["主动抛个话题，让大家放松一点。","zhou"],["听大家聊，遇到感兴趣的内容再加入。","lin"],["照顾一下落单的人，让场面别太尴尬。","sheng"]]},
+      {t:"周末逛创意市集，你最容易在哪个摊位前停下来？",o:[["风格鲜明的饰品或服装，喜欢就大方试试。","jiang"],["香香的小甜点、花束或温暖可爱的小物。","sheng"],["手作体验、画材或能学到新东西的摊位。","lin"],["有设计感又实用的好物，先看细节再决定。","rong"]]},
+      {t:"点奶茶时，你通常是哪一派？",o:[["常点那款最安心，今天不想踩雷。","su"],["试试新品或限定口味，生活需要一点惊喜。","zhou"],["先看配料、评价和价格，再挑最合适的。","rong"],["选温热舒服的，也会顺手问问同行的人想喝什么。","sheng"]]},
+      {t:"最让你觉得“这才是被爱着”的瞬间是？",o:[["对方愿意听我真实的想法，也尊重我的决定。","jiang"],["对方记得小事，愿意把陪伴放进日常。","sheng"],["对方相信我能成长，不替我决定人生。","lin"],["对方在关键时刻站在我这边，不让我独自面对。","su"]]},
+      {t:"遇到看起来不公平的规则，你会？",o:[["先找到规则的关键点，想办法改变结果。","rong"],["提出不同意见，争取一个说得过去的处理方式。","jiang"],["找伙伴一起讨论，别让受影响的人孤立无援。","sheng"],["弄清事实和依据，再决定怎么行动。","su"]]},
+      {t:"一个很久没联系的人认真向你道歉，你会怎么回应？",o:[["先接住这份心意，愿意重新聊聊，再看之后怎么相处。","zhou"],["听清事情经过，确认对方是否真的理解问题。","rong"],["说出自己的感受，也愿意给彼此成长的空间。","lin"],["我可以慢慢释怀，但不勉强自己立刻翻篇。","su"]]},
+      {t:"别人误会了你的好意，你更可能？",o:[["找机会说明白，不想让误会拖太久。","jiang"],["先不争辩，用行动慢慢证明。","su"],["开个玩笑缓和气氛，再找机会谈清楚。","zhou"],["先听听对方怎么想，找到误会从哪里开始。","lin"]]},
+      {t:"你比较擅长用什么方式让身边人安心？",o:[["把复杂事情拆开，一件一件处理。","rong"],["记得大家的小需要，默默安排妥当。","sheng"],["告诉对方我在，也会陪着一起想办法。","su"],["让气氛轻松一点，给人重新振作的力气。","zhou"]]},
+      {t:"当一段关系进入反复拉扯，你会？",o:[["先拉开一点距离，看看自己真正想要什么。","jiang"],["愿意沟通，但需要看到对方也有改变。","su"],["把注意力放回自己的成长，不让生活停摆。","lin"],["一边保留柔软，一边守住日常的安稳感。","sheng"]]},
+      {t:"你更愿意把一笔意外之财用在哪里？",o:[["投资一项能提升能力或自由度的计划。","rong"],["带重要的人吃顿好的，留个开心回忆。","zhou"],["给家里添些实用又舒服的小东西。","sheng"],["做一件拖了很久、能让自己重新开始的事。","jiang"]]},
+      {t:"做团队项目时，有人一直拖进度，你会？",o:[["问清楚卡点，重排计划并明确时间。","jiang"],["先想个替代方案，保证整体不被拖住。","rong"],["私下问问是不是遇到困难，能帮就帮一点。","sheng"],["把任务拆小，陪大家先完成第一步。","zhou"]]},
+      {t:"哪种小事最容易让你感到幸福？",o:[["学会了新东西，发现自己又多了一种可能。","lin"],["忙完一天回到熟悉、舒服的空间。","sheng"],["听到重要的人说出真实心意。","su"],["终于把一件难事处理好，心里特别踏实。","rong"]]},
+      {t:"如果把你的人生剪成一支漫剧预告片，结尾更像？",o:[["我带着新的自己，走进下一段故事。","jiang"],["前方还有很多地方，我想亲自去看看。","lin"],["熬过最难的那一段，终于笑着拥抱生活。","zhou"],["身边有爱的人，灯亮着，日子继续向前。","sheng"]]}
+    ];
+    const order=Object.keys(heroines),answers=Array(questions.length).fill(null);let current=0;
+    const screens={home:document.getElementById('home'),quiz:document.getElementById('quiz'),result:document.getElementById('result')};
+    function show(id){Object.values(screens).forEach(x=>x.classList.remove('active'));screens[id].classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+    function renderQuestion(){const q=questions[current],pct=Math.round((current+1)/questions.length*100);document.getElementById('count').textContent=`第 ${current+1} 题 / 共 ${questions.length} 题`;document.getElementById('percent').textContent=`进度 ${pct}%`;document.getElementById('bar').style.width=pct+'%';document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',current+1);document.getElementById('qno').textContent=`CHAPTER ${String(current+1).padStart(2,'0')}`;document.getElementById('question').textContent=q.t;const box=document.getElementById('options');box.innerHTML='';q.o.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='option'+(answers[current]===i?' selected':'');b.setAttribute('aria-pressed',answers[current]===i?'true':'false');const l=document.createElement('span');l.className='letter';l.textContent=String.fromCharCode(65+i);const t=document.createElement('span');t.textContent=o[0];b.append(l,t);b.onclick=()=>{answers[current]=i;renderQuestion()};box.appendChild(b)});document.getElementById('backBtn').style.visibility=current===0?'hidden':'visible';document.getElementById('nextBtn').textContent=current===questions.length-1?'查看我的女主身份 →':'下一题 →';document.getElementById('hint').textContent=answers[current]===null?'选好一个最像你的答案':'已记录，可以继续';}
+    function calculate(){const score=Object.fromEntries(order.map(k=>[k,0]));answers.forEach((a,i)=>score[questions[i].o[a][1]]++);const best=Math.max(...Object.values(score));const ties=order.filter(k=>score[k]===best);let winner=ties[0];for(let i=answers.length-1;i>=0;i--){const id=questions[i].o[answers[i]][1];if(ties.includes(id)){winner=id;break}}const h=heroines[winner];document.getElementById('resultPortrait').className='result-portrait p-'+winner;document.getElementById('tag').textContent=h.tag;document.getElementById('name').textContent=h.name;document.getElementById('work').textContent=h.work;document.getElementById('quote').textContent=h.quote;document.getElementById('reason').textContent=h.reason;document.getElementById('strength').textContent=h.strength;document.getElementById('easter').textContent=h.easter;document.getElementById('advice').textContent=h.advice;document.getElementById('scores').innerHTML=order.map(k=>{const n=score[k],p=Math.round(n/questions.length*100);return `<div class="scorerow"><span>${heroines[k].name}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${n}</span></div>`}).join('');return winner;}
+    document.getElementById('startBtn').onclick=()=>{current=0;renderQuestion();show('quiz')};document.getElementById('backBtn').onclick=()=>{if(current>0){current--;renderQuestion()}};document.getElementById('nextBtn').onclick=()=>{if(answers[current]===null){document.getElementById('hint').textContent='先选一个最像你的答案哦';return}if(current<questions.length-1){current++;renderQuestion()}else{calculate();show('result')}};document.getElementById('restartBtn').onclick=()=>{answers.fill(null);current=0;renderQuestion();show('home')};
+    let toastTimer;function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+    document.getElementById('shareBtn').onclick=async()=>{const id=calculate(),h=heroines[id],copy=`我测出的漫剧女主角色是：${h.name}｜${h.tag}。你是哪位女主？`;try{if(navigator.share)await navigator.share({title:'漫剧女主趣味测试',text:copy,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(copy+' '+location.href);toast('结果文案已复制，快去分享吧')}else prompt('复制结果分享给朋友：',copy+' '+location.href)}catch(e){if(e.name!=='AbortError')toast('暂时无法分享，可以截屏保存结果')}};
+  </script>
+</body>
+</html>
+
